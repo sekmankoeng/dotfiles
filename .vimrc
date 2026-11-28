@@ -57,6 +57,31 @@ nm <leader><leader> :FZF<cr>
 no! <c-a> <HOME>
 no! <c-e> <END>
 
+" Define user customized system-level clipboard for Wayland
+" ========== Wayland wl-clipboard 同步：+ CLIPBOARD / * PRIMARY ==========
+augroup WlClipSync
+    autocmd!
+    autocmd TextYankPost * if v:event.operator ==# 'y' | call system('wl-copy', @") | endif
+augroup END
+
+function! s:ToPrimary(text)
+    call system('wl-copy -p', a:text)
+endfunction
+
+function! s:FromPrimary()
+    return join(systemlist('wl-paste -p'), "\n")
+endfunction
+
+" normal mode
+no <silent> <leader>y y:call system('wl-copy', @")<CR>
+no <silent> <leader>p "+p
+no <silent> <leader>Y y:call s:ToPrimary(@")<CR>
+no <silent> <leader>P :let @" = s:FromPrimary()<CR>p
+
+" visual mode
+vnoremap <silent> <leader>y y:call system('wl-copy', @")<CR>
+vnoremap <silent> <leader>Y y:call s:ToPrimary(@")<CR>
+
 
 " Define user alias
 cnoreabbrev W!! write !sudo tee > /dev/null %<CR>

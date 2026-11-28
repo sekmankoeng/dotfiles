@@ -104,5 +104,10 @@ binds {
 spawn-at-startup "mako"
 spawn-at-startup "fcitx5"
 spawn-at-startup "awww-daemon"
-spawn-at-startup "wl-paste" "--watch" "cliphist" "store"
+
+spawn-at-startup "wl-paste" "--type" "text" "--watch" "cliphist" "store"
+//spawn-at-startup "wl-paste" "--type" "image" "--watch" "cliphist" "store"
+spawn-at-startup "wl-paste" "--type" "text" "--primary" "--watch" "cliphist" "store"
+//spawn-at-startup "wl-paste" "--type" "image" "--primary" "--watch" "cliphist" "store"
+
 spawn-at-startup "~/.config/waybar/scripts/waybar_toggle.sh" "topbar" "reload"
