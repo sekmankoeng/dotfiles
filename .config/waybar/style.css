@@ -1,260 +1,160 @@
 @import "colors.css";
 
-/**
- * Global Base
- * ✅ 仅放全局字体、min‑height，移除全局 border‑radius / padding，避免污染所有子组件
- */
+/* ======================================
+   全局基础
+   ====================================== */
 * {
   font-family: "JetBrainsMono Nerd Font";
   font-size: 16px;
   min-height: 0;
 }
 
-/**
- * Waybar window instances
- * dock / topbar 两个实例，保留原有背景、颜色参数不变
- */
+/* waybar 双实例窗口 */
 window#waybar.dock {
-  background: alpha(@surface, 0.5);
-  color: @on_surface;
+  background: alpha(@inverse_primary, 0.9);
   border-radius: 10px;
 }
 
 window#waybar.topbar {
-  background: alpha(@surface, 0.5);
-  color: @on_surface;
-}
-
-window#waybar {
-  background: alpha(@surface, 0.5);
-  color: @on_surface;
-}
-
-/**
- * Tooltip
- */
-tooltip {
-  background: alpha(@surface_container_highest, 0.5);
-  border: 1px solid @outline_variant;
-}
-
-tooltip label {
-  color: @on_surface;
-}
-
-#left,
-#center,
-#right {
+  /* background: @inverse_primary; */
+  background: alpha(@inverse_primary, 0.9);
   border-radius: 10px;
-  padding: 0 4px;
 }
 
-/**
- * Workspaces
- */
-#workspaces button {
-  background: transparent;
-  color: @on_surface_variant;
-  margin: 0 2px;
-  /* 按钮之间的间距，不要和外层margin混淆 */
-  padding-left: 6px;
-  padding-right: 6px;
-  border-bottom: transparent;
-  text-shadow: none;
-  box-shadow: none;
-  border: none;
-  outline: none;
-}
-
-#workspaces button:focus {
+window#waybar.topbar #left,
+window#waybar.topbar #center,
+window#waybar.topbar #right {
+  border-radius: 10px;
   background: @primary_container;
   color: @on_primary_container;
+  padding: 0 0px;
 }
 
-#workspaces button:hover {
-  background: @surface_container_high;
-  color: @on_surface;
-  border-bottom: transparent;
+/* tooltip */
+tooltip {
+  background: @secondary_container;
+  border: 1px solid @outline_variant;
+}
+tooltip label {
+  color: @on_secondary_container;
+}
+
+/* ======================================
+   workspaces 工作区按钮
+   ====================================== */
+#workspaces label {
+  color: @on_surface_container;
+  padding: 0 0px 0 1px;
+}
+#workspaces button {
+  padding: 0 8px 0 8px;
   text-shadow: none;
   box-shadow: none;
-  border: none;
   outline: none;
-}
-
-/**
- * Mode
- */
-#mode {
-  background: @secondary_container;
-  color: @on_secondary_container;
-  border-bottom: 3px solid @primary;
-  padding: 0 10px;
-}
-
-/**
- * Common system modules
- * image / clock / battery / cpu / memory / disk / temperature / backlight / network
- * pulseaudio / wireplumber / custom‑media / tray / idle_inhibitor / scratchpad / mpd
- */
-
-/* -------------- Common System Modules -------------- */
-#custom-launcher {
-  padding-left: 4px;
-  padding-right: 5px;
-  color: @on_surface;
-}
-
-#custom-tv {
-  margin: 1px;
-  padding-left: 4px;
-  padding-right: 8px;
-  color: @on_surface;
-  font-size: 20px;
-}
-
-#image {
-  margin: 1px;
-  padding-left: 6px;
-  padding-right: 6px;
-  color: @on_surface;
-}
-
-#custom-arrow-left,
-#custom-arrow-right {
-  margin: 1px;
-  padding-top: 2px;
-  color: @on_surface;
-}
-
-#custom-pod {
-  margin: 1px;
-  padding-left: 8px;
-  padding-right: 8px;
-  color: @on_surface;
-  font-size: 20px;
-}
-
-#mpd {
-  margin: 1px;
-  padding-top: 2px;
-  padding-left: 8px;
-  padding-right: 4px;
-  color: @on_surface;
-  font-size: 18px;
-}
-
-#workspaces,
-#temperature,
-#cpu,
-#memory,
-#disk,
-#clock,
-#tray {
-  margin: 1px;
-  padding-left: 4px;
-  padding-right: 4px;
-  color: @on_surface;
-  font-size: 18px;
-}
-
-/* 部分模块的图标并不居中需要调整 */
-#inhibitor,
-#idle_inhibitor {
-  margin: 1px;
-  padding-left: 6px;
-  padding-right: 8px;
-  color: @on_surface;
-  font-size: 18px;
-}
-
-#power-profiles-daemon {
-  margin: 1px;
-  padding-left: 5px;
-  padding-right: 10px;
-  color: @on_surface;
-  font-size: 18px;
-}
-
-#battery {
-  margin: 1px;
-  padding-left: 4px;
-  padding-right: 12px;
-  color: @on_surface;
-  font-size: 18px;
-}
-
-#network,
-#backlight {
-  margin: 1px;
-  padding-left: 4px;
-  padding-right: 10px;
-  color: @on_surface;
-  font-size: 18px;
-}
-
-#wireplumber,
-#pulseaudio {
-  margin: 1px;
-  padding-left: 4px;
-  padding-right: 6px;
-  color: @on_surface;
-  font-size: 20px;
-}
-
-#pulseaudio-slider,
-#backlight-slider {
-  min-height: 0;
-  min-width: 60px;
-  padding-left: 2px;
-  padding-right: 8px;
-}
-
-#pulseaudio-slider slider,
-#backlight-slider slider {
-  min-height: 2px;
-  min-width: 2px;
-  opacity: 50;
-  background: transparent;
   border: none;
+}
+#workspaces button:hover {
+  background: @surface_container;
+  border-radius: 10px;
+  text-shadow: none;
   box-shadow: none;
+  outline: none;
+  border: none;
 }
-
-#pulseaudio-slider trough,
-#backlight-slider trough {
-  min-height: 4px;
-  min-width: 60px;
-  border-radius: 2px;
-  background: alpha(@on_surface, 0.5);
-}
-
-#pulseaudio-slider highlight,
-#backlight-slider highlight {
-  min-height: 4px;
-  border-radius: 2px;
-  border-color: @on_surface;
-  background: @on_surface;
-}
-
-#custom-wlogout {
+/* ======================================
+   topbar 公共模块基础样式（大量去重）
+   匹配debug树：box容器，内部 image + label
+   ====================================== */
+window#waybar.topbar #custom-launcher,
+window#waybar.topbar #custom-tv,
+window#waybar.topbar #image,
+window#waybar.topbar #custom-arrow-left,
+window#waybar.topbar #custom-arrow-right,
+window#waybar.topbar #custom-pod,
+window#waybar.topbar #mpd,
+window#waybar.topbar #workspaces,
+window#waybar.topbar #temperature,
+window#waybar.topbar #cpu,
+window#waybar.topbar #memory,
+window#waybar.topbar #disk,
+window#waybar.topbar #clock,
+window#waybar.topbar #tray,
+window#waybar.topbar #inhibitor,
+window#waybar.topbar #idle_inhibitor,
+window#waybar.topbar #power-profiles-daemon,
+window#waybar.topbar #battery,
+window#waybar.topbar #network,
+window#waybar.topbar #backlight,
+window#waybar.topbar #wireplumber,
+window#waybar.topbar #pulseaudio,
+window#waybar.topbar #custom-wlogout {
   margin: 1px;
-  padding-left: 10px;
-  padding-right: 2px;
   color: @on_surface;
 }
 
+/* 字号分组 */
+window#waybar.topbar #custom-tv,
+window#waybar.topbar #custom-pod,
+window#waybar.topbar #wireplumber,
+window#waybar.topbar #pulseaudio {
+  font-size: 20px;
+}
+
+window#waybar.topbar #mpd,
+window#waybar.topbar #workspaces,
+window#waybar.topbar #temperature,
+window#waybar.topbar #cpu,
+window#waybar.topbar #memory,
+window#waybar.topbar #disk,
+window#waybar.topbar #inhibitor,
+window#waybar.topbar #idle_inhibitor,
+window#waybar.topbar #power-profiles-daemon,
+window#waybar.topbar #battery,
+window#waybar.topbar #network,
+window#waybar.topbar #backlight {
+  font-size: 18px;
+}
+
+/* padding 细调（差异化保留） */
+window#waybar.topbar #custom-launcher      { padding: 0 4px 0 5px; }
+window#waybar.topbar #custom-tv           { padding: 0 4px 0 8px; }
+window#waybar.topbar #image               { padding: 0 6px; }
+window#waybar.topbar #custom-arrow-left,
+window#waybar.topbar #custom-arrow-right  { padding-top: 2px; }
+window#waybar.topbar #custom-pod           { padding: 0 8px; }
+window#waybar.topbar #mpd                 { padding: 2px 4px 0 8px; }
+window#waybar.topbar #workspaces          { padding: 0 0px; }
+window#waybar.topbar #temperature,
+window#waybar.topbar #cpu,
+window#waybar.topbar #memory,
+window#waybar.topbar #disk,
+window#waybar.topbar #tray                { padding: 0 4px; }
+window#waybar.topbar #inhibitor,
+window#waybar.topbar #idle_inhibitor      { padding: 0 8px 0 6px; }
+window#waybar.topbar #power-profiles-daemon { padding: 0 10px 0 5px; }
+window#waybar.topbar #battery             { padding: 0 12px 0 6px; }
+window#waybar.topbar #network             { padding: 0 10px 0 4px; }
+window#waybar.topbar #backlight           { padding: 0 8px 0 6px; }
+window#waybar.topbar #wireplumber,
+window#waybar.topbar #pulseaudio          { padding: 0 6px 0 4px; }
+window#waybar.topbar #custom-wlogout      { padding: 0 2px 0 4px; }
+window#waybar.topbar #clock               { padding: 2px 8px; font-size:16px; }
+
+/* custom‑text* 模块组 */
 window#waybar.topbar #custom-textFile,
 window#waybar.topbar #custom-textEdit,
 window#waybar.topbar #custom-textMusic,
 window#waybar.topbar #custom-textBrowser {
   margin: 1px;
-  padding-left: 2px;
-  padding-right: 2px;
+  padding: 0 2px;
   color: @on_surface;
   font-size: 18px;
   font-weight: bold;
 }
 
-/* -------------- Hover -------------- */
+/* ======================================
+   topbar hover 统一合并
+   ====================================== */
 window#waybar.topbar #image:hover,
 window#waybar.topbar #custom-launcher:hover,
 window#waybar.topbar #custom-pod:hover,
@@ -273,67 +173,104 @@ window#waybar.topbar #pulseaudio-group:hover,
 window#waybar.topbar #backlight-group:hover,
 window#waybar.topbar #battery:hover,
 window#waybar.topbar #clock:hover,
-window#waybar.topbar #custom-wlogout:hover {
-  background: alpha(@surface_container_high, 0.5);
-  border-radius: 4px;
-  transition: all 0.3s cubic-bezier(0, 0, 0, 0.5);
-}
-
+window#waybar.topbar #custom-wlogout:hover,
 window#waybar.topbar #custom-textFile:hover,
 window#waybar.topbar #custom-textEdit:hover,
 window#waybar.topbar #custom-textMusic:hover,
 window#waybar.topbar #custom-textBrowser:hover {
-  background: alpha(@surface_container_high, 0.5);
-  color: alpha(@on_surface, 0.5);
-  margin: 1px;
-  border-radius: 4px;
-  transition: all 0.3s cubic-bezier(0, 0, 0, 0.5);
+  background: @surface_container;
+  color: @on_surface_container;
+  border-radius: 10px;
+  transition: all 0.2s cubic-bezier(0, 0, 0, 0.5);
 }
 
-window#waybar.topbar #custom-textFile label,
-window#waybar.topbar #custom-textEdit label,
-window#waybar.topbar #custom-textMusic label,
-window#waybar.topbar #custom-textBrowser label {
-  font-size: 18px;
+/* hover padding 细调（差异化保留） */
+window#waybar.topbar #custom-launcher:hover      { padding: 0 4px 0 5px; }
+window#waybar.topbar #custom-tv:hover           { padding: 0 4px 0 8px; }
+window#waybar.topbar #image:hover               { padding: 0 6px; }
+window#waybar.topbar #custom-arrow-left:hover,
+window#waybar.topbar #custom-arrow-right:hover  { padding-top: 2px; }
+window#waybar.topbar #custom-pod:hover           { padding: 0 8px; }
+window#waybar.topbar #mpd:hover                 { padding: 2px 4px 0 8px; }
+window#waybar.topbar #workspaces:hover          { padding: 0 0px; }
+window#waybar.topbar #temperature:hover,
+window#waybar.topbar #cpu:hover,
+window#waybar.topbar #memory:hover,
+window#waybar.topbar #disk:hover,
+window#waybar.topbar #tray:hover                { padding: 0 4px; }
+window#waybar.topbar #inhibitor:hover,
+window#waybar.topbar #idle_inhibitor:hover      { padding: 0 8px 0 6px; }
+window#waybar.topbar #power-profiles-daemon:hover { padding: 0 10px 0 5px; }
+window#waybar.topbar #battery:hover             { padding: 0 12px 0 6px; }
+window#waybar.topbar #network:hover             { padding: 0 10px 0 4px; }
+window#waybar.topbar #backlight:hover           { padding: 0 8px 0 6px; }
+window#waybar.topbar #wireplumber:hover,
+window#waybar.topbar #pulseaudio:hover          { padding: 0 6px 0 4px; }
+window#waybar.topbar #custom-wlogout:hover      { padding: 0 2px 0 4px; }
+window#waybar.topbar #clock:hover               { padding: 2px 8px; font-size:16px; }
+
+/* ======================================
+   滑块 pulseaudio‑slider / backlight‑slider
+   ====================================== */
+#pulseaudio-slider,
+#backlight-slider {
+  min-height: 0;
+  min-width: 60px;
+  padding: 0 4px 0 6px;
 }
 
-/**
- * Cava visualizer
- */
+#pulseaudio-slider slider,
+#backlight-slider slider {
+  min-height: 2px;
+  min-width: 2px;
+  opacity: 0.5;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+#pulseaudio-slider trough,
+#backlight-slider trough {
+  min-height: 4px;
+  min-width: 60px;
+  border-radius: 2px;
+  background: alpha(@on_surface, 0.5);
+}
+
+#pulseaudio-slider highlight,
+#backlight-slider highlight {
+  min-height: 4px;
+  border-radius: 2px;
+  background: @on_surface;
+}
+
+/* ======================================
+   cava 音频可视化
+   ====================================== */
 #cava {
   color: @secondary;
 }
-
 #cava.updated {
   background: transparent;
   border-radius: 12px;
   margin: 0 2px;
-  padding: 0px 16px;
+  padding: 0 16px;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-#clock {
-  padding-top: 2px;
-  padding-left: 8px;
-  padding-right: 8px;
-  font-size: 16px;
-}
-
-/**
- * Layout helper rules
- */
+/* ======================================
+   布局辅助
+   ====================================== */
 .modules-left>widget:first-child>#workspaces {
   margin-left: 0;
 }
-
 .modules-right>widget:last-child>#workspaces {
   margin-right: 0;
 }
 
-/**
- * Battery states & blink animation
- * 完整保留你原有的闪烁动画逻辑
- */
+/* ======================================
+   battery 电池状态 + 闪烁动画
+   ====================================== */
 @keyframes blink {
   to {
     background-color: green;
@@ -342,157 +279,114 @@ window#waybar.topbar #custom-textBrowser label {
 }
 
 #battery.charging {
-  margin: 1px;
-  padding-left: 4px;
-  padding-right: 2px;
-  border-radius: 4px;
-
-  animation-name: blink;
-  animation-duration: 0.5s;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  animation-direction: alternate;
+  border-radius: 10px;
+  animation: blink 0.5s linear infinite alternate;
 }
-
 #battery.warning:not(.charging),
 #battery.critical:not(.charging) {
   color: @error;
-  margin: 1px;
-  padding-left: 4px;
-  padding-right: 10px;
-  border-radius: 4px;
+  border-radius: 10px;
 }
 
 #battery.plugged,
 #battery.warning.plugged,
 #battery.critical.plugged {
-  margin: 1px;
-  padding-left: 7px;
-  padding-right: 9px;
-  border-radius: 4px;
+  border-radius: 10px;
 }
 
-/**
- * Other module states
- */
-label:focus {
-  background-color: @surface_container;
-}
-
+/* ======================================
+   模块状态：断开、高温、停用
+   ====================================== */
 #network.disconnected {
   color: @error;
 }
-
 #temperature.critical {
   color: @error;
 }
-
-#inhibitor.activated,
-#idle_inhibitor.activated {
-  color: @primary;
+#inhibitor.deactivated,
+#idle_inhibitor.deactivated {
+  color: alpha(@on_primary_container, 0.5);
 }
 
-/**
- * Tray
- */
+/* ======================================
+   tray 系统托盘
+   ====================================== */
 #tray>.passive {
   -gtk-icon-effect: dim;
 }
-
 #tray>.needs-attention {
   -gtk-icon-effect: highlight;
   background-color: @error_container;
 }
 
-/**
- * custom‑spotlight
- * ✅ 修复：直接定位内部 label，GTK 字号继承问题；隔离 dock / topbar 实例
- * 原字号32px保留；如需dock用不同大小，修改 .dock 下的 font‑size
- */
-window#waybar #custom-os_button {
-  transition: all 0.25s cubic-bezier(0.165, 0.84, 0.44, 1);
-}
-
-window#waybar #custom-os_button:hover {
-  background: @primary_container;
-  color: @on_primary_container;
-}
-
-/* topbar 实例字号 */
-window#waybar.topbar #custom-os_button label {
-  font-size: 32px;
-}
-
-/* dock 居中布局 */
-window#waybar.dock #modules-center {
-  background: transparent;
-}
-
+/* ======================================
+   dock 实例专用
+   ====================================== */
+window#waybar.dock #modules-center,
 window#waybar.dock #bar>box {
-  background: transparent;
+  background: red;
 }
 
-/* ---------------- dock：wlr/taskbar 按钮样式 ---------------- */
+/* dock taskbar wlr/taskbar */
 window#waybar.dock #taskbar button {
   background: transparent;
   border-radius: 10px;
-  min-width: 32px;
-  padding: 0 10px;
+  min-height: 48px;
+  padding: 0 8px;
   margin: 0;
-  color: @on_surface;
-  text-shadow: none;
-  box-shadow: none;
   border: none;
   outline: none;
+  box-shadow: none;
+  text-shadow: none;
 }
-
 window#waybar.dock #taskbar button:hover {
   background: @surface_container_high;
   border-radius: 10px;
-  /* hover下必须重写圆角 */
-  text-shadow: none;
-  box-shadow: none;
   border: none;
   outline: none;
+  box-shadow: none;
+  text-shadow: none;
 }
 
-/* ---------------- dock：custom 修复 ---------------- */
-window#waybar.dock #custom-trash,
-window#waybar.dock #custom-nautilus,
-window#waybar.dock #custom-spotlight {
-  /* 强制最小尺寸，和taskbar按钮盒子对齐，解决悬浮变窄 */
+/* dock custom‑xxx 组件基础 */
+window#waybar.dock
+#custom-trash,
+#custom-nautilus,
+#custom-spotlight,
+#custom-separator {
   background: transparent;
   border-radius: 10px;
-  min-width: 32px;
-  /* min-height: 32px; */
-  padding: 0 10px;
+  min-height: 48px;
   margin: 0;
   color: @on_surface;
 }
 
 window#waybar.dock #custom-trash {
-  padding-left: 12px;
-  padding-right: 8px;
+  font-size: 48px;
+  padding: 0 14px 0 2px;
+  min-width: 0;
+}
+window#waybar.dock #custom-nautilus {
+  font-size: 48px;
+  padding: 0 10px;
+}
+window#waybar.dock #custom-spotlight {
+  font-size: 38px;
+  padding: 0 20px 0 10px;
+}
+window#waybar.dock #custom-separator {
+  font-size: 32px;
+  padding: 0 4px;
 }
 
-/* hover 高亮，重写border‑radius，消除直角 */
+/* dock custom hover */
 window#waybar.dock #custom-trash:hover,
 window#waybar.dock #custom-nautilus:hover,
-window#waybar.dock #custom-spotlight:hover {
+window#waybar.dock #custom-spotlight:hover,
+window#waybar.dock #custom-separator:hover {
   background: @surface_container_high;
   border-radius: 10px;
   border: none;
+  color: @on_surface;
 }
 
-window#waybar.dock #custom-separator label,
-window#waybar.dock #custom-spotlight label {
-  font-size: 60px;
-}
-
-window#waybar.dock #custom-nautilus label {
-  font-size: 38px;
-}
-
-window#waybar.dock #custom-trash label {
-  font-size: 40px;
-}
