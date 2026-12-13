@@ -9,7 +9,7 @@
             "group/left"
         ],
         "modules-center": [
-            "niri/workspaces"
+            "group/center"
         ],
         "modules-right": [
             "group/right"
