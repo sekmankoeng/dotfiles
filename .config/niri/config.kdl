@@ -17,19 +17,19 @@ include "common/recent-windows.kdl"
 binds {
     // === System & Overview ===
     Mod+F12 {
-        spawn-sh "~/.config/waybar/scripts/waybar_toggle.sh topbar toggle";
+        spawn-sh "pkill -SIGUSR1 -f 'waybar -c /home/swq/.config/waybar/topbar.jsonc'";
     }
 
     Mod+F11 {
-        spawn-sh "~/.config/waybar/scripts/waybar_toggle.sh dock toggle";
+        spawn-sh "pkill -SIGUSR1 -f 'waybar -c /home/swq/.config/waybar/dock.jsonc'";
     }
 
     Mod+Ctrl+F12 {
-        spawn-sh "~/.config/waybar/scripts/waybar_toggle.sh topbar reload";
+        spawn-sh "pkill -SIGUSR2 -f 'waybar -c /home/swq/.config/waybar/topbar.jsonc'";
     }
 
     Mod+Ctrl+F11 {
-        spawn-sh "~/.config/waybar/scripts/waybar_toggle.sh dock reload";
+        spawn-sh "pkill -SIGUSR2 -f 'waybar -c /home/swq/.config/waybar/dock.jsonc'";
     }
 
     Mod+Shift+W hotkey-overlay-title="Rotate Wallpaper" {
@@ -110,4 +110,5 @@ spawn-at-startup "wl-paste" "--type" "text" "--watch" "cliphist" "store"
 spawn-at-startup "wl-paste" "--type" "text" "--primary" "--watch" "cliphist" "store"
 //spawn-at-startup "wl-paste" "--type" "image" "--primary" "--watch" "cliphist" "store"
 
-spawn-at-startup "~/.config/waybar/scripts/waybar_toggle.sh" "topbar" "reload"
+spawn-at-startup "waybar" "-c" "/home/swq/.config/waybar/topbar.jsonc"
+spawn-at-startup "waybar" "-c" "/home/swq/.config/waybar/dock.jsonc"
